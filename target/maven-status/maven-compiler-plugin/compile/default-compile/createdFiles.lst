@@ -1,0 +1,6 @@
+com\resumeanalyzer\controller\ResumeAnalyzerController.class
+com\resumeanalyzer\service\ReportService.class
+com\resumeanalyzer\service\KeywordExtractorService.class
+com\resumeanalyzer\service\ScoringService.class
+com\resumeanalyzer\ResumeAnalyzerApplication.class
+com\resumeanalyzer\service\ResumeExtractorService.class

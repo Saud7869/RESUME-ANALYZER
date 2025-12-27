@@ -1,0 +1,20 @@
+﻿John Doe
+Software Engineer
+Email: john.doe@email.com
+Phone: +1-555-123-4567
+
+EXPERIENCE
+5 years of experience in software development
+Worked with Java, Spring Boot, and SQL
+Developed REST APIs and microservices
+Managed a team of 3 developers
+
+SKILLS
+Java, Python, JavaScript, Spring Boot, SQL, MySQL, AWS, Docker, Git, Agile
+
+EDUCATION
+Bachelor's degree in Computer Science
+University of Technology
+
+CERTIFICATIONS
+AWS Certified Solutions Architect

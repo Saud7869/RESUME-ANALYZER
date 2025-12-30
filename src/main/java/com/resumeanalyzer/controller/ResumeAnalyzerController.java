@@ -67,20 +67,35 @@ public class ResumeAnalyzerController {
 
     @PostMapping("/api/generate-report")
     @ResponseBody
-    public ResponseEntity<byte[]> generateReport(@RequestBody Map<String, Object> analysisResult) {
+    public ResponseEntity<?> generateReport(@RequestBody Map<String, Object> analysisResult) {
         try {
+            if (analysisResult == null || analysisResult.isEmpty()) {
+                Map<String, Object> error = new HashMap<>();
+                error.put("error", "No analysis data provided");
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+            }
+            
             byte[] pdfBytes = reportService.generatePDFReport(analysisResult);
+            
+            if (pdfBytes == null || pdfBytes.length == 0) {
+                Map<String, Object> error = new HashMap<>();
+                error.put("error", "Failed to generate PDF report");
+                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
+            }
             
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_PDF);
             headers.setContentDispositionFormData("attachment", "resume_analysis_report.pdf");
+            headers.setContentLength(pdfBytes.length);
             
             return ResponseEntity.ok()
                     .headers(headers)
                     .body(pdfBytes);
                     
         } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+            Map<String, Object> error = new HashMap<>();
+            error.put("error", "Error generating PDF report: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
         }
     }
 

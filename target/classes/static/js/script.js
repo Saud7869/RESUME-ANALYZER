@@ -114,10 +114,39 @@ document.getElementById('export-btn').addEventListener('click', async () => {
         });
         
         if (!response.ok) {
-            throw new Error('Failed to generate report');
+            // Try to get error message from response
+            let errorMessage = 'Failed to generate report';
+            const contentType = response.headers.get('content-type');
+            if (contentType && contentType.includes('application/json')) {
+                try {
+                    const errorData = await response.json();
+                    errorMessage = errorData.error || errorMessage;
+                } catch (e) {
+                    // If JSON parsing fails, use default message
+                }
+            }
+            throw new Error(errorMessage);
+        }
+        
+        // Check if response is actually a PDF
+        const contentType = response.headers.get('content-type');
+        if (!contentType || !contentType.includes('application/pdf')) {
+            // Might be an error response
+            try {
+                const errorData = await response.json();
+                throw new Error(errorData.error || 'Invalid response from server');
+            } catch (e) {
+                throw new Error('Server returned non-PDF response');
+            }
         }
         
         const blob = await response.blob();
+        
+        // Verify blob is not empty
+        if (blob.size === 0) {
+            throw new Error('Generated PDF is empty');
+        }
+        
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -128,6 +157,7 @@ document.getElementById('export-btn').addEventListener('click', async () => {
         document.body.removeChild(a);
     } catch (error) {
         showError('Failed to export PDF: ' + error.message);
+        console.error('PDF export error:', error);
     }
 });
 

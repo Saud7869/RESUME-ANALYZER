@@ -26,6 +26,27 @@ A Java-based web application that analyzes resumes (PDF/DOCX) and matches them a
 
 ## Installation
 
+### Quick Start (Recommended)
+
+**Single command to run the application:**
+
+**Windows (Command Prompt):**
+```bash
+run.bat
+```
+
+**Windows (PowerShell):**
+```powershell
+.\run.ps1
+```
+
+This script will:
+- Automatically find and configure Java
+- Build the project if needed
+- Start the server on http://localhost:8080
+
+### Manual Installation
+
 1. **Navigate to the project directory**:
    ```bash
    cd resume-analyzer
@@ -35,10 +56,18 @@ A Java-based web application that analyzes resumes (PDF/DOCX) and matches them a
    ```bash
    mvn clean install
    ```
+   Or using Maven wrapper:
+   ```bash
+   .\mvnw.cmd clean package
+   ```
 
 3. **Run the application**:
    ```bash
    mvn spring-boot:run
+   ```
+   Or directly:
+   ```bash
+   java -jar target\resume-analyzer-1.0.0.jar
    ```
 
 4. **Open your browser** and navigate to:
